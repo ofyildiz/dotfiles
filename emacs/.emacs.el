@@ -6,7 +6,7 @@
 
 (require 'package)
 (dolist (elem '(("melpa" . "https://melpa.org/packages/")
-		("org" . "https://orgmode.org/elpa/")))
+		("org" . "https://elpa.gnu.org/packages/")))
   (add-to-list 'package-archives elem t))
 (package-initialize)
 (unless package-archive-contents (package-refresh-contents))
