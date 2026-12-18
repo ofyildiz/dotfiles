@@ -275,3 +275,11 @@
   (shell-command
    (format "%s -f TAGS -e -R %s" path-to-ctags (directory-file-name dir-name))))
 ;; copy TAGS file to root directory after creation and execute visit-tags-table
+
+;; Windows
+(when (string-equal system-type 'windows-nt)
+  (let ((gpg-dir "C:/Program Files/GnuPG/bin"))
+    (setq epg-gpg-program (concat gpg-dir "/gpg.exe"))
+    (setq exec-path
+	  (cons gpg-dir (delete gpg-dir exec-path)))
+    (setenv "PATH" (concat gpg-dir ";" (getenv "PATH")))))
